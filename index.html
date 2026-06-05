@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PPフィルム基礎学習 | ユニードパック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1a3a5c;
+  --primary-light: #2d5a8e;
+  --primary-pale: #e8f0f8;
+  --accent: #e8640a;
+  --accent-light: #fff3eb;
+  --green: #2a9d5c;
+  --green-light: #e9f7ef;
+  --bg: #ffffff;
+  --bg-gray: #f5f7fa;
+  --text: #2c3e50;
+  --text-light: #6b7c8d;
+  --text-lighter: #94a3b3;
+  --border: #e2e8f0;
+  --border-light: #f0f3f6;
+  --success: #2a9d5c;
+  --success-bg: #e9f7ef;
+  --error: #d94040;
+  --error-bg: #fdeaea;
+  --shadow: 0 2px 12px rgba(26,58,92,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; height: 56px;
+}
+.header-logo {
+  font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: 0.05em; line-height: 1.3;
+}
+.header-logo span {
+  display: block; font-size: 10px; font-weight: 400; color: var(--text-light); letter-spacing: 0.02em;
+}
+.score-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--primary-pale); border-radius: 20px;
+  padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--primary-light);
+}
+.score-pill svg { width: 16px; height: 16px; }
+
+/* ===== MAIN ===== */
+.main { padding: 0 16px 96px; max-width: 520px; margin: 0 auto; }
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding: 14px 0 10px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 7px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 500;
+  border: 1.5px solid var(--border); color: var(--text-light);
+  background: var(--bg); cursor: pointer; white-space: nowrap; font-family: inherit;
+  transition: all 0.2s;
+}
+.tab.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tab.ok { border-color: var(--green); color: var(--green); }
+.tab.ok::before { content: '✓ '; }
+
+/* ===== PAGE ===== */
+.pg { display: none; animation: fi .35s ease; }
+.pg.on { display: block; }
+@keyframes fi { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== HERO ===== */
+.hero { padding: 24px 0 16px; }
+.htag {
+  display: inline-block; background: var(--primary-pale); color: var(--primary-light);
+  font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+  margin-bottom: 10px; letter-spacing: 0.05em;
+}
+.hero h1 { font-size: 22px; font-weight: 900; line-height: 1.45; color: var(--primary); margin-bottom: 6px; }
+.hero p  { font-size: 13px; color: var(--text-light); line-height: 1.7; }
+
+/* ===== CARD ===== */
+.cd {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.cl { font-size: 10px; font-weight: 700; color: var(--primary-light); letter-spacing: .1em; margin-bottom: 8px; text-transform: uppercase; }
+.cd h3 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 8px; line-height: 1.5; }
+.cd p  { font-size: 13px; line-height: 1.85; }
+
+/* ===== HIGHLIGHT ===== */
+.hl {
+  background: var(--accent-light); border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 16px; margin: 10px 0;
+}
+.hl strong { color: var(--accent); }
+.hl p { font-size: 13px; line-height: 1.8; }
+.hl-b { background: var(--primary-pale); border-left-color: var(--primary-light); }
+.hl-b strong { color: var(--primary-light); }
+
+/* ===== FLOW ===== */
+.fl { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 12px 0; }
+.fs {
+  background: var(--bg-gray); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 7px 10px;
+  font-size: 11px; font-weight: 600; text-align: center; color: var(--primary);
+  min-width: 52px; line-height: 1.4;
+}
+.fs.em { background: var(--primary-pale); border-color: var(--primary-light); color: var(--primary-light); }
+.fa { color: var(--text-lighter); font-size: 13px; padding: 0 1px; }
+
+/* ===== TABLE ===== */
+.tw { overflow-x: auto; margin: 10px 0; -webkit-overflow-scrolling: touch; }
+.tb { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 280px; }
+.tb th {
+  background: var(--primary); color: #fff;
+  padding: 9px 10px; text-align: left; font-weight: 600; font-size: 11px;
+  letter-spacing: .04em; white-space: nowrap;
+}
+.tb td { padding: 9px 10px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.6; }
+.tb tr:nth-child(even) td { background: var(--bg-gray); }
+.tg { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+.tg-c { background: #e8f0f8; color: var(--primary-light); }
+.tg-o { background: #f3eef9; color: #6b4fa0; }
+.tg-p { background: #fff3eb; color: var(--accent); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 14px 24px; border-radius: 28px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: all .2s; border: none; font-family: inherit;
+  -webkit-appearance: none; width: 100%;
+}
+.btn-p { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(232,100,10,.22); }
+.btn-p:active { background: #d45a08; transform: scale(.98); }
+.btn-s { background: var(--bg); color: var(--primary); border: 1.5px solid var(--border); }
+.btn-s:active { background: var(--primary-pale); border-color: var(--primary-light); }
+.brow { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; padding-bottom: 12px; }
+.brow-h { display: flex; gap: 10px; }
+.brow-h .btn { flex: 1; }
+
+/* ===== QUIZ ===== */
+.qp { display: flex; gap: 3px; margin-bottom: 16px; }
+.qd { flex: 1; height: 4px; border-radius: 4px; background: var(--border); transition: background .3s; }
+.qd.done { background: var(--primary-light); }
+.qd.cur  { background: var(--accent); }
+
+.qn { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.qt { font-size: 16px; font-weight: 700; color: var(--primary); line-height: 1.6; margin-bottom: 18px; }
+.qos { display: flex; flex-direction: column; gap: 10px; }
+
+.qo {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--bg-gray); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 13px 14px;
+  font-size: 13px; cursor: pointer; text-align: left;
+  color: var(--text); font-family: inherit; line-height: 1.6;
+  -webkit-appearance: none; min-height: 48px; transition: all .15s;
+}
+.qo:active:not(:disabled) { transform: scale(.98); }
+.ql {
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--text-light); transition: all .2s;
+}
+.qo.ok { border-color: var(--success); background: var(--success-bg); }
+.qo.ok .ql { background: var(--success); border-color: var(--success); color: #fff; }
+.qo.ng { border-color: var(--error); background: var(--error-bg); }
+.qo.ng .ql { background: var(--error); border-color: var(--error); color: #fff; }
+.qo.dim { opacity: .35; }
+.qo.rv { border-color: var(--success); background: var(--success-bg); opacity: 1; }
+.qo.rv .ql { background: var(--success); border-color: var(--success); color: #fff; }
+
+.qfb {
+  margin-top: 14px; padding: 13px 14px; border-radius: var(--radius-sm);
+  font-size: 13px; line-height: 1.75; display: none;
+}
+.qfb.show { display: block; animation: fi .25s ease; }
+.qfb.fok { background: var(--success-bg); color: #1a7a3a; border: 1px solid #b8e6ca; }
+.qfb.fng { background: var(--error-bg); color: #a02020; border: 1px solid #f2c4c4; }
+
+.qnw { margin-top: 16px; display: none; }
+.qnw.show { display: block; animation: fi .25s ease; }
+
+/* ===== RESULT ===== */
+.res { display: none; text-align: center; padding: 36px 0 24px; }
+.res.show { display: block; animation: fi .5s ease; }
+.rc {
+  width: 110px; height: 110px; border-radius: 50%;
+  border: 5px solid var(--primary-light);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin: 0 auto 20px; background: var(--primary-pale);
+}
+.rn { font-size: 34px; font-weight: 900; color: var(--primary); line-height: 1; }
+.rd { font-size: 13px; color: var(--text-light); }
+.rm { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.rs { font-size: 13px; color: var(--text-light); margin-bottom: 28px; line-height: 1.7; }
+
+/* ===== FOOTER NAV ===== */
+.fnav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; justify-content: space-around; z-index: 100;
+}
+.fb {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 9px; font-weight: 500; color: var(--text-lighter);
+  cursor: pointer; padding: 4px 8px;
+  background: none; border: none; font-family: inherit; transition: color .2s;
+}
+.fb.on { color: var(--primary); font-weight: 700; }
+.fb svg { width: 20px; height: 20px; }
+
+.mu { color: var(--text-light); font-size: 12px; }
+
+/* ===== COVER PAGE ===== */
+.cover {
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: 0 20px env(safe-area-inset-bottom, 20px);
+  animation: fi .5s ease;
+}
+
+.cover-top {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center; padding: 40px 0 24px;
+}
+
+.cover-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--primary-pale); color: var(--primary-light);
+  font-size: 11px; font-weight: 600; padding: 6px 16px;
+  border-radius: 20px; margin-bottom: 20px; letter-spacing: .06em;
+}
+
+.cover-title {
+  font-size: 26px; font-weight: 900; color: var(--primary);
+  line-height: 1.45; margin-bottom: 12px;
+}
+
+.cover-sub {
+  font-size: 13px; color: var(--text-light); line-height: 1.7;
+  margin-bottom: 24px; max-width: 320px;
+}
+
+.cover-company {
+  font-size: 12px; font-weight: 600; color: var(--primary-light);
+  letter-spacing: .08em; margin-bottom: 8px;
+}
+
+.cover-line {
+  width: 40px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary-light), var(--accent));
+  margin: 0 auto;
+}
+
+.cover-nav {
+  padding-bottom: 20px;
+}
+
+.cover-nav-title {
+  font-size: 11px; font-weight: 600; color: var(--text-lighter);
+  letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 12px; text-align: center;
+}
+
+.cover-banner {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  margin-bottom: 10px; cursor: pointer;
+  transition: all .2s; text-align: left;
+  font-family: inherit; width: 100%; color: var(--text);
+  -webkit-appearance: none; box-shadow: var(--shadow);
+}
+
+.cover-banner:active {
+  transform: scale(.98);
+  border-color: var(--primary-light);
+  background: var(--primary-pale);
+}
+
+.cover-banner-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+
+.cb-i1 { background: #e8f0f8; }
+.cb-i2 { background: #eee8f5; }
+.cb-i3 { background: #e3f2ed; }
+.cb-i4 { background: #fff3eb; }
+.cb-i5 { background: #fce8e8; }
+
+.cover-banner-text {
+  flex: 1; min-width: 0;
+}
+
+.cover-banner-text strong {
+  display: block; font-size: 14px; font-weight: 700;
+  color: var(--primary); line-height: 1.4;
+}
+
+.cover-banner-text span {
+  display: block; font-size: 11px; color: var(--text-light);
+  line-height: 1.5; margin-top: 2px;
+}
+
+.cover-banner-arrow {
+  color: var(--text-lighter); font-size: 18px; flex-shrink: 0;
+}
+
+.cover-start {
+  margin-top: 8px;
+}
+
+/* Header/tabs/footer hidden on cover */
+body.on-cover .header { display: none; }
+body.on-cover .tabs   { display: none; }
+body.on-cover .fnav   { display: none; }
+body.on-cover .main   { padding-top: 0; padding-bottom: 20px; max-width: 480px; }
+
+@media (min-width: 600px) {
+  .main { padding: 0 24px 100px; }
+  .hero h1 { font-size: 28px; }
+  .fnav { display: none; }
+  .cover-title { font-size: 32px; }
+  .cover { padding: 0 32px 32px; }
+}
+</style>
+</head>
+<body class="on-cover">
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-logo">ユニードパック<span>PPフィルム基礎学習</span></div>
+    <div class="score-pill" id="scorePill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span id="hScore">0 / 10</span>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- COVER PAGE -->
+  <div class="cover" id="coverPage">
+    <div class="cover-top">
+      <div class="cover-label">📘 社内教育資料 ｜ 新入社員向け</div>
+      <h1 class="cover-title">PPフィルムの<br>基礎知識</h1>
+      <p class="cover-sub">原料・製膜工程・スリッターの基本を学ぶ</p>
+      <div class="cover-line"></div>
+      <p class="cover-company" style="margin-top:16px">ユニードパック株式会社</p>
+    </div>
+
+    <div class="cover-nav">
+      <div class="cover-nav-title">— 学習コンテンツ —</div>
+
+      <button class="cover-banner" onclick="startFrom(0)">
+        <div class="cover-banner-icon cb-i1">🛢️</div>
+        <div class="cover-banner-text">
+          <strong>Chapter 01：原料と素材</strong>
+          <span>原油からフィルムへの流れ、CPP/OPP/PEの違い</span>
+        </div>
+        <div class="cover-banner-arrow">›</div>
+      </button>
+
+      <button class="cover-banner" onclick="startFrom(1)">
+        <div class="cover-banner-icon cb-i2">🏭</div>
+        <div class="cover-banner-text">
+          <strong>Chapter 02：CPPフィルム</strong>
+          <span>押出機・Tダイ・キャスティングの製膜工程</span>
+        </div>
+        <div class="cover-banner-arrow">›</div>
+      </button>
+
+      <button class="cover-banner" onclick="startFrom(2)">
+        <div class="cover-banner-icon cb-i3">🔄</div>
+        <div class="cover-banner-text">
+          <strong>Chapter 03：OPPフィルム</strong>
+          <span>縦延伸・横延伸（テンター）の二軸延伸プロセス</span>
+        </div>
+        <div class="cover-banner-arrow">›</div>
+      </button>
+
+      <button class="cover-banner" onclick="startFrom(3)">
+        <div class="cover-banner-icon cb-i4">✂️</div>
+        <div class="cover-banner-text">
+          <strong>Chapter 04：スリッター</strong>
+          <span>原反から製品への切断・巻取り工程</span>
+        </div>
+        <div class="cover-banner-arrow">›</div>
+      </button>
+
+      <button class="cover-banner" onclick="startFrom(4)">
+        <div class="cover-banner-icon cb-i5">🎯</div>
+        <div class="cover-banner-text">
+          <strong>確認テスト（全10問）</strong>
+          <span>学んだ内容の理解度をチェック</span>
+        </div>
+        <div class="cover-banner-arrow">›</div>
+      </button>
+
+      <div class="cover-start">
+        <button class="btn btn-p" onclick="startFrom(0)" style="margin-top:8px">最初から学習を始める →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab" onclick="goHome()" style="background:var(--accent-light);border-color:var(--accent);color:var(--accent);">🏠 表紙</button>
+    <button class="tab" onclick="go(0)">原料と素材</button>
+    <button class="tab" onclick="go(1)">CPPフィルム</button>
+    <button class="tab" onclick="go(2)">OPPフィルム</button>
+    <button class="tab" onclick="go(3)">スリッター</button>
+    <button class="tab" onclick="go(4)">確認テスト</button>
+  </div>
+
+  <!-- PAGE 0 -->
+  <div class="pg" id="p0">
+    <div class="hero">
+      <div class="htag">Chapter 01</div>
+      <h1>PPフィルムは<br>何からできてる？</h1>
+      <p>素材がどこから来るかを理解しよう。フィルム特性の違いもここが出発点です。</p>
+    </div>
+    <div class="cd">
+      <div class="cl">原料の流れ</div>
+      <h3>🛢️ 原油からフィルムへ</h3>
+      <p>PPフィルムの原料は石油（原油）です。原油を精製するとナフサ（ガソリン留分）が得られ、そこからプロピレンが作られます。プロピレンを重合するとポリプロピレン（PP）のペレット（粒状の原料）になり、これがフィルムの出発点です。</p>
+      <div class="fl">
+        <div class="fs">原油</div><span class="fa">→</span>
+        <div class="fs">ナフサ</div><span class="fa">→</span>
+        <div class="fs">プロピレン</div><span class="fa">→</span>
+        <div class="fs">PPペレット</div><span class="fa">→</span>
+        <div class="fs em">フィルム</div>
+      </div>
+    </div>
+    <div class="cd">
+      <div class="cl">フィルムの種類</div>
+      <h3>📦 主なプラスチックフィルム</h3>
+      <div class="tw"><table class="tb">
+        <thead><tr><th>略称</th><th>正式名</th><th>主な用途</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tg tg-c">CPP</span></td><td>無延伸ポリプロピレン</td><td>ティッシュ包装、パン袋</td></tr>
+          <tr><td><span class="tg tg-o">OPP</span></td><td>延伸ポリプロピレン</td><td>食品包装、雑貨袋</td></tr>
+          <tr><td><span class="tg tg-p">PE</span></td><td>ポリエチレン</td><td>レジ袋、ゴミ袋</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mu" style="margin-top:10px">※ PETフィルム（ポリエステル）はお菓子袋の印刷層に使われます。</p>
+    </div>
+    <div class="cd">
+      <div class="cl">おさえるポイント</div>
+      <div class="hl"><p><strong>CPP vs OPP の最大の違い</strong>は「延伸するかどうか」。延伸＝フィルムを引き伸ばして分子を整列させること。延伸すると透明度・強度・バリア性が上がります。</p></div>
+    </div>
+    <div class="brow"><button class="btn btn-p" onclick="go(1)">次へ：CPPフィルム →</button></div>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="pg" id="p1">
+    <div class="hero">
+      <div class="htag">Chapter 02</div>
+      <h1>CPPフィルムの<br>作り方</h1>
+      <p>Casting Polypropylene の略。冷却固化（キャスティング）のプロセスが名前の由来です。</p>
+    </div>
+    <div class="cd">
+      <div class="cl">製膜工程</div>
+      <h3>🏭 CPP製膜フロー</h3>
+      <div class="fl">
+        <div class="fs">PPペレット</div><span class="fa">→</span>
+        <div class="fs">押出機</div><span class="fa">→</span>
+        <div class="fs em">Tダイ</div><span class="fa">→</span>
+        <div class="fs em">キャスティング</div><span class="fa">→</span>
+        <div class="fs">巻取り</div>
+      </div>
+    </div>
+    <div class="cd">
+      <div class="cl">主要設備</div>
+      <h3>⚙️ 各設備の役割</h3>
+      <div class="tw"><table class="tb">
+        <thead><tr><th>設備</th><th>役割</th></tr></thead>
+        <tbody>
+          <tr><td><strong>押出機</strong></td><td>ペレットを熱で溶かしダイへ送出。タンデム式は2台連結で吐出量UP。</td></tr>
+          <tr><td><strong>Tダイ</strong></td><td>T字断面ノズルで溶融樹脂をシート状に押出。リップ開度で厚み調整。</td></tr>
+          <tr><td><strong>キャスティング装置</strong></td><td>冷却ロールに当てて急冷・固化。CPPの「C」はここから。</td></tr>
+          <tr><td><strong>コロナ処理</strong></td><td>電気放電で表面改質し、印刷インキの密着性を向上させる。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="cd">
+      <div class="cl">おさえるポイント</div>
+      <div class="hl"><p>CPPは<strong>延伸しない</strong>ため工程がシンプル。柔軟性・ヒートシール性が高く、袋の<strong>シール層（内面）</strong>として多用されます。</p></div>
+      <div class="hl hl-b" style="margin-top:8px"><p><strong>マザーロール</strong>：巻取機で所定長に巻き上げた中間スプール。エージング（保管し添加剤のブリードを促進）の後、スリッターで製品幅に切り分けます。</p></div>
+    </div>
+    <div class="brow"><div class="brow-h">
+      <button class="btn btn-s" onclick="go(0)">← 前へ</button>
+      <button class="btn btn-p" onclick="go(2)">次へ →</button>
+    </div></div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="pg" id="p2">
+    <div class="hero">
+      <div class="htag">Chapter 03</div>
+      <h1>OPPフィルムの<br>延伸プロセス</h1>
+      <p>Oriented Polypropylene の略。延伸（Oriented＝配向された）が品質の核心です。</p>
+    </div>
+    <div class="cd">
+      <div class="cl">製膜工程</div>
+      <h3>🔄 逐次二軸延伸フロー</h3>
+      <div class="fl">
+        <div class="fs">キャスト</div><span class="fa">→</span>
+        <div class="fs em">縦延伸機</div><span class="fa">→</span>
+        <div class="fs em">横延伸機</div><span class="fa">→</span>
+        <div class="fs">熱処理</div><span class="fa">→</span>
+        <div class="fs">コロナ</div><span class="fa">→</span>
+        <div class="fs">巻取り</div>
+      </div>
+    </div>
+    <div class="cd">
+      <div class="cl">延伸の仕組み</div>
+      <h3>📐 縦延伸 vs 横延伸</h3>
+      <div class="tw"><table class="tb">
+        <thead><tr><th>工程</th><th>方向</th><th>仕組み</th></tr></thead>
+        <tbody>
+          <tr><td><strong>縦延伸機</strong></td><td>MD<br>(流れ方向)</td><td>低速→高速ロールの速度差で引き伸ばす。ガラス転移点以上に予熱してから延伸。</td></tr>
+          <tr><td><strong>テンター<br>(横延伸機)</strong></td><td>TD<br>(幅方向)</td><td>レール上のクリップがフィルム両端をつかみ、広がるレールに沿って横に延伸。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="cd">
+      <div class="cl">比較</div>
+      <h3>🔍 CPP vs OPP まとめ</h3>
+      <div class="tw"><table class="tb">
+        <thead><tr><th>項目</th><th><span class="tg tg-c">CPP</span></th><th><span class="tg tg-o">OPP</span></th></tr></thead>
+        <tbody>
+          <tr><td>延伸</td><td>なし</td><td>縦＋横</td></tr>
+          <tr><td>透明度</td><td>△ やや低</td><td>◎ 高い</td></tr>
+          <tr><td>強度</td><td>△ 低い</td><td>◎ 高い</td></tr>
+          <tr><td>シール性</td><td>◎ 優秀</td><td>△ 弱い</td></tr>
+          <tr><td>主な役割</td><td>シール層</td><td>外装・印刷層</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="brow"><div class="brow-h">
+      <button class="btn btn-s" onclick="go(1)">← 前へ</button>
+      <button class="btn btn-p" onclick="go(3)">次へ →</button>
+    </div></div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="pg" id="p3">
+    <div class="hero">
+      <div class="htag">Chapter 04</div>
+      <h1>スリッターで<br>製品に仕上げる</h1>
+      <p>製膜後のマザーロールを製品幅に切り分けて巻き取る工程です。</p>
+    </div>
+    <div class="cd">
+      <div class="cl">スリッターとは</div>
+      <h3>✂️ 原反を製品に</h3>
+      <p>スリッターは原反（マザーロール）をナイフで縦方向にスリット（切断）し、製品幅に分割して巻き取る機械です。1つの原反から複数の製品ロールを同時に作ります。</p>
+      <div class="fl" style="justify-content:center;margin-top:14px;">
+        <div class="fs" style="background:var(--accent-light);border-color:var(--accent);">巻出(原反)</div>
+        <span class="fa">→</span>
+        <div class="fs">スリット</div>
+        <span class="fa">→</span>
+        <div class="fs" style="background:var(--green-light);border-color:var(--green);">巻取(製品)</div>
+      </div>
+    </div>
+    <div class="cd">
+      <div class="cl">分類</div>
+      <h3>🔧 スリッターの種類</h3>
+      <div class="tw"><table class="tb">
+        <thead><tr><th>分類基準</th><th>種類</th></tr></thead>
+        <tbody>
+          <tr><td>被切断材料</td><td>紙用、フィルム用、複合フィルム用、金属用</td></tr>
+          <tr><td>巻取形態</td><td>センター巻、サーフェス巻</td></tr>
+          <tr><td>駆動方式</td><td>中心軸駆動、表面駆動</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl" style="margin-top:10px"><p>金属薄板（0.1〜2.0mm）用は<strong>ギャングスリッター</strong>と呼ばれ別分類です。</p></div>
+    </div>
+    <div class="cd">
+      <div class="cl">計算式</div>
+      <h3>🧮 製品の重量計算</h3>
+      <div class="hl hl-b">
+        <p><strong>重量(kg) ＝ 幅 × 厚み × 巻長 × 比重 × P1/P2 × A</strong></p>
+        <p class="mu" style="margin-top:4px">P1/P2：巻取テンション比 ／ A：製品幅係数</p>
+      </div>
+    </div>
+    <div class="brow"><div class="brow-h">
+      <button class="btn btn-s" onclick="go(2)">← 前へ</button>
+      <button class="btn btn-p" onclick="go(4)">確認テストへ 🎯</button>
+    </div></div>
+  </div>
+
+  <!-- PAGE 4: QUIZ -->
+  <div class="pg" id="p4">
+    <div class="hero">
+      <div class="htag">確認テスト</div>
+      <h1>理解度チェック</h1>
+      <p>全10問。学んだ内容を確認しましょう。</p>
+    </div>
+    <div class="qp" id="qProg"></div>
+    <div id="qArea"></div>
+    <div class="res" id="resArea">
+      <div class="rc"><div class="rn" id="rS">0</div><div class="rd">/ 10</div></div>
+      <div class="rm" id="rM"></div>
+      <div class="rs" id="rSub"></div>
+      <div class="brow">
+        <button class="btn btn-p" onclick="resetQ()">もう一度チャレンジ</button>
+        <button class="btn btn-s" onclick="go(0)">最初から復習する</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<nav class="fnav">
+  <button class="fb" onclick="goHome()" id="fh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>表紙</button>
+  <button class="fb" onclick="go(0)" id="f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m-7.07-15.07 2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>原料</button>
+  <button class="fb" onclick="go(1)" id="f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18"/></svg>CPP</button>
+  <button class="fb" onclick="go(2)" id="f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg>OPP</button>
+  <button class="fb" onclick="go(3)" id="f3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.5 9 15M16.5 4.5l-9 15"/></svg>スリッター</button>
+  <button class="fb" onclick="go(4)" id="f4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>テスト</button>
+</nav>
+
+<script>
+const PAGES=5;let cur=0,visited=new Set();
+
+function startFrom(n){
+  document.body.classList.remove('on-cover');
+  document.getElementById('coverPage').style.display='none';
+  go(n);
+}
+
+function goHome(){
+  document.body.classList.add('on-cover');
+  document.getElementById('coverPage').style.display='';
+  for(let i=0;i<PAGES;i++) document.getElementById('p'+i).classList.remove('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const QS=[
+  {q:"PPフィルムの原料「ナフサ」は何を精製して得られる？",o:["天然ガス","原油","石炭","植物油"],a:1,ok:"原油を精製するとナフサが得られ、プロピレン→PPペレット→フィルムへつながります。",ng:"ナフサは原油を精製して得られるガソリン留分です。"},
+  {q:"CPPの「C」は何の略？",o:["Coated","Compressed","Casting","Cooling"],a:2,ok:"CPPのCはCasting。冷却ロールで固化するプロセスが名前の由来です。",ng:"CPP＝Casting Polypropylene。冷却固化（キャスティング）が由来です。"},
+  {q:"OPPの「O」は何の意味？",o:["Organic（有機的）","Oriented（配向＝延伸）","Original（独自の）","Open（開放的）"],a:1,ok:"OPP＝Oriented Polypropylene。延伸して分子を配向させたフィルムです。",ng:"OPPのOはOriented＝配向された（延伸された）という意味です。"},
+  {q:"Tダイの役割は？",o:["ペレットを溶融する","溶融樹脂をシート状に押し出す","フィルムを冷却固化する","フィルムを延伸する"],a:1,ok:"Tダイは溶融樹脂を幅方向に広げてシート状に押し出すノズルです。リップ開度で厚み調整します。",ng:"Tダイは溶融樹脂をシート状に押し出す装置。溶融は押出機、冷却はキャスティング装置の役割です。"},
+  {q:"テンター（横延伸機）の仕組みは？",o:["速度差のあるロールで引き伸ばす","クリップでフィルム両端をつかみレールに沿って横に延伸","空気を吹き込んで膨張させる","加熱して自然収縮させる"],a:1,ok:"テンターはクリップがフィルム両端を把持し、広がるレール形状で横に延伸します。",ng:"テンターはクリップでフィルム両端をつかみ、レールの広がりで横に延伸する装置です。"},
+  {q:"CPPとOPPでヒートシール性が高いのは？",o:["CPP","OPP","どちらも同等","厚み次第"],a:0,ok:"CPPは延伸しないため柔軟でヒートシール性が高く、袋のシール層に使われます。",ng:"CPPの方が高いです。延伸しないため柔軟性が保たれ、シール層に適しています。"},
+  {q:"コロナ処理の目的は？",o:["フィルム厚みの均一化","表面改質でインキ密着性を向上","フィルムの延伸","静電気の除去"],a:1,ok:"コロナ処理は電気放電で表面を改質し、インキや接着剤の密着性（濡れ性）を向上させます。",ng:"コロナ処理はフィルム表面を電気放電で改質し、印刷インキがのりやすくする処理です。"},
+  {q:"スリッターの役割は？",o:["フィルムを延伸する","原反を製品幅に切断・巻き取る","コロナ処理を行う","ペレットを溶融する"],a:1,ok:"スリッターは原反をナイフで縦スリットし、製品幅に分割して巻き取る機械です。",ng:"スリッターは原反を製品幅に切断して巻き取る装置です。"},
+  {q:"マザーロールの「エージング」の目的は？",o:["フィルムを延伸するため","添加剤の表面ブリードを促進するため","フィルムを冷却するため","インキを乾燥させるため"],a:1,ok:"エージングはマザーロールを保管し、添加剤の表面ブリード（移行）を促進する工程です。",ng:"エージングは保管して添加剤の表面ブリードを促進する工程です。"},
+  {q:"OPPがCPPより透明度・強度が高い理由は？",o:["原料のPPペレットが異なるから","二軸延伸で分子が配向するから","コロナ処理が強いから","冷却温度が低いから"],a:1,ok:"二軸延伸で分子が配向（整列）するため、透明度・強度・バリア性が向上します。",ng:"延伸により分子が配向（整列）することが理由です。"},
+];
+
+let qi=0,sc=0,ans=new Set();
+
+function go(n){
+  // Ensure cover is hidden
+  document.body.classList.remove('on-cover');
+  document.getElementById('coverPage').style.display='none';
+  if(cur<n&&cur<4)visited.add(cur);
+  cur=n;
+  for(let i=0;i<PAGES;i++) document.getElementById('p'+i).classList.toggle('on',i===n);
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    if(i===0)return; // skip home tab
+    t.classList.remove('on','ok');
+    if(i===n+1)t.classList.add('on');
+    else if(visited.has(i-1))t.classList.add('ok');
+  });
+  const tab=document.querySelectorAll('.tab')[n+1];
+  tab.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  document.querySelectorAll('.fb').forEach((b,i)=>{
+    if(i===0){b.classList.remove('on');return;} // skip home
+    b.classList.toggle('on',i===n+1);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function initQ(){
+  const a=document.getElementById('qArea');
+  const p=document.getElementById('qProg');
+  p.innerHTML='';
+  for(let i=0;i<QS.length;i++){
+    const d=document.createElement('div');
+    d.className='qd'+(i===0?' cur':'');
+    d.id='qd'+i;
+    p.appendChild(d);
+  }
+  renderQ(0);
+}
+
+function renderQ(idx){
+  const a=document.getElementById('qArea');
+  const q=QS[idx];
+  const L=['A','B','C','D'];
+  a.innerHTML=`
+    <div style="animation:fi .3s ease">
+      <div class="qn">Q${idx+1} / ${QS.length}</div>
+      <div class="qt">${q.q}</div>
+      <div class="qos">
+        ${q.o.map((o,i)=>`<button class="qo" onclick="pick(${idx},${i})" id="qo${idx}_${i}">
+          <span class="ql">${L[i]}</span><span>${o}</span></button>`).join('')}
+      </div>
+      <div class="qfb" id="qfb${idx}"></div>
+      <div class="qnw" id="qnw${idx}">
+        ${idx<QS.length-1
+          ?`<button class="btn btn-p" onclick="nextQ(${idx+1})">次の問題へ →</button>`
+          :`<button class="btn btn-p" onclick="showRes()">結果を見る 🎯</button>`}
+      </div>
+    </div>`;
+}
+
+function pick(qi2,oi){
+  if(ans.has(qi2))return;
+  ans.add(qi2);
+  const q=QS[qi2],ok=oi===q.a;
+  if(ok)sc++;
+  for(let i=0;i<q.o.length;i++){
+    const b=document.getElementById(`qo${qi2}_${i}`);
+    b.disabled=true;
+    if(i===oi)b.classList.add(ok?'ok':'ng');
+    else if(i===q.a&&!ok)b.classList.add('rv');
+    else b.classList.add('dim');
+  }
+  const fb=document.getElementById('qfb'+qi2);
+  fb.className='qfb show '+(ok?'fok':'fng');
+  fb.textContent=(ok?'⭕ 正解！ ':'❌ 不正解… ')+(ok?q.ok:q.ng);
+  document.getElementById('qnw'+qi2).classList.add('show');
+  document.getElementById('qd'+qi2).classList.add('done');
+  document.getElementById('qd'+qi2).classList.remove('cur');
+  document.getElementById('hScore').textContent=sc+' / '+QS.length;
+}
+
+function nextQ(idx){
+  qi=idx;
+  document.getElementById('qd'+idx).classList.add('cur');
+  renderQ(idx);
+  window.scrollTo({top:document.getElementById('qArea').offsetTop-80,behavior:'smooth'});
+}
+
+function showRes(){
+  document.getElementById('qArea').style.display='none';
+  document.getElementById('qProg').style.display='none';
+  const r=document.getElementById('resArea');
+  r.classList.add('show');
+  document.getElementById('rS').textContent=sc;
+  const m=document.getElementById('rM'),s=document.getElementById('rSub');
+  if(sc>=9){m.textContent='🎉 素晴らしい！';s.textContent='PPフィルムの基礎をしっかり理解できています。現場で活かしていきましょう！';}
+  else if(sc>=7){m.textContent='👍 よくできました！';s.textContent='あと少し！間違えた問題のチャプターを見直してみてください。';}
+  else if(sc>=5){m.textContent='📖 もう少し！';s.textContent='各チャプターの「おさえるポイント」を中心に復習してみましょう。';}
+  else{m.textContent='📚 じっくり復習しよう';s.textContent='基礎チャプターから順番に読み直すと理解が深まります。';}
+  visited.add(4);
+}
+
+function resetQ(){
+  sc=0;qi=0;ans.clear();
+  document.getElementById('qArea').style.display='';
+  document.getElementById('qProg').style.display='';
+  document.getElementById('resArea').classList.remove('show');
+  document.getElementById('hScore').textContent='0 / '+QS.length;
+  initQ();
+}
+
+document.addEventListener('DOMContentLoaded',()=>initQ());
+</script>
+</body>
+</html>
